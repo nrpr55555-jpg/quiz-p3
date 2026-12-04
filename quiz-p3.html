@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบฝึกหัดออนไลน์ วิชาการงานอาชีพ ป.3 (20 ข้อ)</title>
+  <style>
+    :root {
+      --primary: #c62828;
+      --primary-dark: #8e0000;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .container {
+      max-width: 820px;
+      margin: 20px auto 48px;
+      padding: 0 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .choice:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .choice input { transform: scale(1.15); accent-color: var(--primary); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-submit { background: var(--primary); color: #fff; flex: 1; min-width: 200px; }
+    .btn-submit:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e5e7eb; color: #111827; }
+    .btn-secondary:hover { background: #d1d5db; }
+    .result-box {
+      display: none;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+    .teacher-panel {
+      display: none;
+      margin-top: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>แบบฝึกหัดออนไลน์ วิชาการงานอาชีพ ป.3</h1>
+    <p>แบบปรนัย 20 ข้อ (4 ตัวเลือก) • ทำได้ทั้งบนโทรศัพท์และคอมพิวเตอร์</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2 style="margin-top:0; font-size:1.15rem;">ข้อมูลผู้ทำแบบฝึกหัด</h2>
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="studentName">ชื่อ - นามสกุล *</label>
+          <input type="text" id="studentName" placeholder="เช่น ด.ช.รักเรียน ขยันยิ่ง" required />
+        </div>
+        <div>
+          <label class="field-label" for="studentClass">ชั้น *</label>
+          <select id="studentClass">
+            <option value="">-- เลือกชั้น --</option>
+            <option value="ป.3/1">ป.3/1</option>
+            <option value="ป.3/2">ป.3/2</option>
+            <option value="ป.3/3">ป.3/3</option>
+            <option value="ป.3/4">ป.3/4</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="studentNo">เลขที่ *</label>
+          <input type="text" id="studentNo" placeholder="เช่น 12" required />
+        </div>
+      </div>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div class="actions">
+      <button type="button" class="btn-submit" onclick="submitQuiz()">ส่งคำตอบและดูคะแนน</button>
+      <button type="button" class="btn-secondary" onclick="toggleTeacherPanel()">สำหรับครู: ดูคะแนนย้อนหลัง</button>
+    </div>
+
+    <div id="resultBox" class="result-box"></div>
+
+    <div id="teacherPanel" class="card teacher-panel">
+      <h2 style="margin-top:0; font-size:1.15rem;">บันทึกคะแนนย้อนหลัง (สำหรับคุณครูเก็บคะแนน)</h2>
+      <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;">
+        * ข้อมูลในหน้านี้เก็บไว้ในเบราว์เซอร์เครื่องที่ใช้งาน หากต้องการรวมคะแนนจากนักเรียนทุกคนให้เชื่อมต่อ Google Sheets ตามคู่มือ
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" onclick="exportCSV()">ดาวน์โหลดไฟล์ CSV (เปิดใน Excel / Sheets)</button>
+        <button type="button" class="btn-secondary" onclick="clearRecords()">ล้างประวัติในเครื่องนี้</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>วัน-เวลา</th>
+              <th>ชั้น</th>
+              <th>เลขที่</th>
+              <th>ชื่อ - นามสกุล</th>
+              <th>คะแนน</th>
+            </tr>
+          </thead>
+          <tbody id="scoreTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // หากมี Google Apps Script Web App URL ให้นำมาใส่ตรงนี้เพื่อส่งคะแนนเข้า Google Sheets อัตโนมัติ
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzqgldIF4hdAfSRGNOHVK0ez99Xc77DFN5uoxGtoeQ0u2k8IMfGOhWcV0jnJmO-8kLE/exec";
+
+    const questions = [
+      { q: "ข้อใดเป็นการทำงานอย่างเป็นขั้นตอนที่ถูกต้องเมื่อจัดเก็บหนังสือเรียน", c: ["หยิบใส่กระเป๋าโดยไม่เรียง", "แยกประเภทและขนาดก่อนจัดวาง", "วางซ้อนกันสูงจนล้ม", "ทิ้งไว้บนโต๊ะเรียน"], ans: 1 },
+      { q: "ก่อนกวาดพื้นบ้าน ควรปฏิบัติสิ่งใดเป็นอันดับแรก", c: ["ถูพื้นด้วยน้ำยาถูพื้น", "เก็บของชิ้นเล็กและขยะชิ้นใหญ่ขึ้นก่อน", "เปิดพัดลมเบอร์แรงสุด", "พรมน้ำให้พื้นแฉะ"], ans: 1 },
+      { q: "อุปกรณ์ใดเหมาะสำหรับเช็ดโต๊ะไม้ให้สะอาดโดยไม่ทำให้พื้นผิวเป็นรอย", c: ["ฝอยขัดหม้อโลหะ", "ผ้าชุบน้ำบิดหมาด", "แปรงลวด", "กระดาษทราย"], ans: 1 },
+      { q: "การพับเสื้อยืดอย่างเป็นระเบียบมีประโยชน์อย่างไร", c: ["ทำให้เสื้อยืดขาดง่าย", "ประหยัดพื้นที่และหยิบใช้งานสะดวก", "ทำให้เกิดกลิ่นอับชื้น", "ทำให้สีเสื้อซีดเร็ว"], ans: 1 },
+      { q: "ข้อใดคือมารยาทที่ดีขณะช่วยงานบ้านผู้ปกครอง", c: ["บ่นและวางอุปกรณ์กระแทกพื้น", "ตั้งใจทำและขอคำแนะนำเมื่อสงสัย", "เล่นโทรศัพท์ระหว่างทำงาน", "ทำเสร็จแล้วทิ้งอุปกรณ์ไว้กลางห้อง"], ans: 1 },
+      { q: "เมื่อล้างจานเสร็จแล้ว ควรปฏิบัติอย่างไรกับฟองน้ำล้างจาน", c: ["บีบฟองน้ำให้สะอาดและผึ่งให้แห้ง", "แช่ทิ้งไว้ในน้ำล้างจานค้างคืน", "วางทับไว้ใต้กองจานเปียก", "นำไปเช็ดรองเท้า"], ans: 1 },
+      { q: "การปลูกผักสวนครัวในกระถาง ควรคำนึงถึงสิ่งใดสำคัญที่สุด", c: ["กระถางมีรูระบายน้ำและได้รับแสงแดดเหมาะสม", "วางไว้ในที่มืดทึบตลอดวัน", "รดน้ำครั้งเดียวแล้วไม่ต้องดูแลอีก", "ใช้ดินเหนียวแน่นจนน้ำซึมไม่ได้"], ans: 1 },
+      { q: "เครื่องมือใดใช้สำหรับพรวนดินในกระถางต้นไม้ขนาดเล็ก", c: ["ช้อนปลูก", "มีดทำครัว", "กรรไกรตัดผ้า", "ค้อน"], ans: 0 },
+      { q: "เวลาที่เหมาะสมที่สุดในการรดน้ำต้นไม้คือช่วงใด", c: ["ตอนเที่ยงแดดจัด", "ตอนเช้าหรือตอนเย็น", "ตอนฝนตกหนัก", "หลังเที่ยงคืน"], ans: 1 },
+      { q: "การถอนวัชพืชออกจากแปลงผักหรือกระถางมีผลดีอย่างไร", c: ["ช่วยให้พืชหลักได้รับสารอาหารเต็มที่", "ทำให้ต้นผักแคระแกร็น", "เพิ่มศัตรูพืชให้มากขึ้น", "ทำให้ดินแข็งกระด้าง"], ans: 0 },
+      { q: "ก่อนใช้งานกรรไกรหรือคัตเตอร์ในงานประดิษฐ์ ควรปฏิบัติอย่างไร", c: ["แกว่งไปมาขณะเดิน", "ตรวจสอบความคมและจับให้มั่นคงปลอดภัย", "ใช้นิ้วลองสัมผัสคมใบมีด", "วางไว้ริมขอบโต๊ะ"], ans: 1 },
+      { q: "วัสดุใดเหมาะสำหรับนำมาประดิษฐ์ที่ใส่ดินสอจากของเหลือใช้", c: ["ขวดพลาสติกหรือกระป๋องสะอาด", "เศษแก้วแตก", "เปลือกผลไม้สด", "กระดาษทิชชูเปียก"], ans: 0 },
+      { q: "การวางแผนก่อนทำงานประดิษฐ์ช่วยเรื่องใด", c: ["ทำให้งานเสร็จไวและใช้วัสดุคุ้มค่า", "ทำให้ลืมอุปกรณ์ที่ต้องใช้", "ทำให้สิ้นเปลืองกาวและกระดาษ", "ทำให้รูปแบบเปลี่ยนไปเรื่อย ๆ"], ans: 0 },
+      { q: "เมื่อใช้กาวลาเท็กซ์เสร็จแล้ว ควรทำอย่างไร", c: ["เปิดฝาทิ้งไว้", "ปิดฝาให้สนิทและล้างมือให้สะอาด", "บีบกาวทิ้งลงถังขยะ", "ป้ายกาวไว้ที่ขอบโต๊ะ"], ans: 1 },
+      { q: "ข้อใดเป็นการดูแลรักษาเสื้อผ้าหลังสวมใส่เสร็จ", c: ["แขวนผึ่งลมให้หายอับก่อนเก็บหรือซัก", "โยนกองรวมกับผ้าเปียก", "นำไปใช้เช็ดโต๊ะ", "ขยำยัดใส่ซอกตู้"], ans: 0 },
+      { q: "การติดกระดุมเสื้อที่หลุดด้วยตนเอง แสดงถึงลักษณะใด", c: ["ความรับผิดชอบและพึ่งพาตนเองได้", "ความประมาทเลินเล่อ", "การหลีกเลี่ยงงาน", "การพึ่งพาผู้อื่นตลอดเวลา"], ans: 0 },
+      { q: "ข้อใดคือความปลอดภัยในการใช้เครื่องใช้ไฟฟ้าในบ้าน", c: ["เสียบปลั๊กด้วยมือที่เปียกน้ำ", "ดึงที่หัวปลั๊กทุกครั้งเมื่อถอด ไม่กระชากสาย", "ใช้สายไฟที่เปลือกฉีกขาด", "เสียบปลั๊กเครื่องใช้ไฟฟ้าหลายอย่างในรางเดียวเกินกำลัง"], ans: 1 },
+      { q: "หลังทำงานเสร็จทุกครั้ง สิ่งที่ควรปฏิบัติเสมอคือข้อใด", c: ["เก็บล้างทำความสะอาดอุปกรณ์และจัดเก็บเข้าที่", "เดินออกจากพื้นที่ทันที", "ปล่อยให้คนอื่นมาเก็บแทน", "ซ่อนอุปกรณ์ที่ชำรุดไว้"], ans: 0 },
+      { q: "หากพบอุปกรณ์การเกษตรหรือเครื่องมือช่างชำรุด ควรทำอย่างไร", c: ["ฝืนใช้งานต่อให้เสร็จ", "แยกเก็บและแจ้งครูหรือผู้ปกครอง", "โยนทิ้งลงลำคลอง", "แอบซ่อนไว้ใต้โต๊ะ"], ans: 1 },
+      { q: "การทำงานร่วมกับเพื่อนในกลุ่มให้สำเร็จ ควรปฏิบัติอย่างไร", c: ["แย่งกันทำงานคนเดียวโดยไม่ฟังใคร", "แบ่งหน้าที่ตามความเหมาะสมและช่วยเหลือกัน", "ไม่ช่วยงานแต่รอรับคะแนน", "ตำหนิเพื่อนเมื่อทำผิดพลาด"], ans: 1 }
+    ];
+
+    const formEl = document.getElementById("quizForm");
+    questions.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const choicesHtml = item.c.map((text, cIdx) => `
+        <label class="choice">
+          <input type="radio" name="q${idx}" value="${cIdx}" />
+          <span>${["ก.", "ข.", "ค.", "ง."][cIdx]} ${text}</span>
+        </label>
+      `).join("");
+      card.innerHTML = `<div class="q-title">${idx + 1}. ${item.q}</div><div class="choices">${choicesHtml}</div>`;
+      formEl.appendChild(card);
+    });
+
+    function submitQuiz() {
+      const name = document.getElementById("studentName").value.trim();
+      const sClass = document.getElementById("studentClass").value;
+      const no = document.getElementById("studentNo").value.trim();
+
+      if (!name || !sClass || !no) {
+        alert("กรุณากรอก ชื่อ-นามสกุล ชั้น และเลขที่ ให้ครบก่อนส่งคำตอบครับ");
+        return;
+      }
+
+      let score = 0;
+      for (let i = 0; i < questions.length; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!selected) {
+          alert(`คุณยังไม่ได้ตอบข้อที่ ${i + 1} กรุณาทำให้ครบทั้ง 20 ข้อครับ`);
+          return;
+        }
+        if (Number(selected.value) === questions[i].ans) {
+          score++;
+        }
+      }
+
+      const record = {
+        timestamp: new Date().toLocaleString("th-TH"),
+        classRoom: sClass,
+        number: no,
+        name: name,
+        score: score
+      };
+
+      const records = JSON.parse(localStorage.getItem("p3_work_quiz_scores") || "[]");
+      records.push(record);
+      localStorage.setItem("p3_work_quiz_scores", JSON.stringify(records));
+      renderScoreTable();
+
+      if (GOOGLE_SHEET_WEBAPP_URL) {
+        fetch(GOOGLE_SHEET_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        }).catch(() => {});
+      }
+
+      const box = document.getElementById("resultBox");
+      box.style.display = "block";
+      box.innerHTML = `
+        <h3 style="margin:0 0 6px;">ส่งคำตอบเรียบร้อยแล้ว!</h3>
+        <p style="margin:0;">ผู้ทำ: <strong>${name}</strong> ชั้น <strong>${sClass}</strong> เลขที่ <strong>${no}</strong></p>
+        <p style="margin:6px 0 0; font-size:1.2rem;">คะแนนที่ได้: <strong>${score} / 20 คะแนน</strong></p>
+      `;
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById("teacherPanel");
+      const isVisible = panel.style.display === "block";
+      panel.style.display = isVisible ? "none" : "block";
+      renderScoreTable();
+    }
+
+    function renderScoreTable() {
+      const records = JSON.parse(localStorage.getItem("p3_work_quiz_scores") || "[]");
+      const tbody = document.getElementById("scoreTableBody");
+      if (records.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#6b7280;">ยังไม่มีข้อมูลคะแนน</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = records.map(r => `
+        <tr>
+          <td>${r.timestamp}</td>
+          <td>${r.classRoom}</td>
+          <td>${r.number}</td>
+          <td>${r.name}</td>
+          <td><strong>${r.score} / 20</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const records = JSON.parse(localStorage.getItem("p3_work_quiz_scores") || "[]");
+      if (records.length === 0) {
+        alert("ยังไม่มีข้อมูลสำหรับส่งออก");
+        return;
+      }
+      const rows = [["วัน-เวลา", "ชั้น", "เลขที่", "ชื่อ-นามสกุล", "คะแนนเต็ม 20"]];
+      records.forEach(r => rows.push([r.timestamp, r.classRoom, r.number, r.name, r.score]));
+      const csvContent = "\uFEFF" + rows.map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "คะแนนการงานอาชีพ_ป3.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearRecords() {
+      if (confirm("ต้องการล้างรายการคะแนนในเบราว์เซอร์เครื่องนี้ใช่หรือไม่?")) {
+        localStorage.removeItem("p3_work_quiz_scores");
+        renderScoreTable();
+      }
+    }
+  </script>
+</body>
+</html>
